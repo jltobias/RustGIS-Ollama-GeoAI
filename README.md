@@ -2,9 +2,9 @@
 
 ![Conceptual geospatial study area with terrain, data layers, and an AI conversation](assets/splash.jpg)
 
-**[Open the live RustGIS map and AI Assistant](https://web.rustgis.app/)** · [Training and examples companion](https://jltobias.github.io/RustGIS-Ollama-GeoAI/) · [Install RustGIS desktop](https://rustgis.app/installation/)
+**[Launch the live RustGIS-Ollama-GeoAI companion](https://jltobias.github.io/RustGIS-Ollama-GeoAI/)** · [Open the RustGIS map and AI Assistant](https://web.rustgis.app/) · [Install RustGIS desktop](https://rustgis.app/installation/)
 
-An independent field guide for turning a study-area question into a map. This repository's companion site has **Training** and **Examples** tabs, annotated RustGIS screenshots, a bounding-box prompt builder, and copyable analysis prompts. The actual map and chat run in [RustGIS](https://rustgis.app/) using its built-in [AI Assistant](https://rustgis.app/user-guide/assistant/) and your local [Ollama](https://ollama.com/). The first link above is live now; the companion link requires this repository's GitHub Pages workflow to be enabled and deployed.
+An independent field guide for turning a study-area question into a map. The [live companion](https://jltobias.github.io/RustGIS-Ollama-GeoAI/) has **Training** and **Examples** tabs, annotated RustGIS screenshots, a bounding-box prompt builder, and copyable analysis prompts. The actual map and chat run in [RustGIS](https://rustgis.app/) using its built-in [AI Assistant](https://rustgis.app/user-guide/assistant/) and your local [Ollama](https://ollama.com/). The companion's GitHub Pages deployment was verified on December 8, 2026.
 
 ## First map
 
@@ -46,6 +46,6 @@ This first release is a training and prompt companion. A future integration coul
 
 ## Run and publish
 
-The companion is plain HTML/CSS/JavaScript with no build dependencies. Run `python -m http.server 8000`, then open `http://localhost:8000/`. The [Pages workflow](.github/workflows/pages.yml) publishes the repository root when **Settings → Pages → Source** is **GitHub Actions**. The site stores no prompts, coordinates, or Ollama credentials. Outbound links and RustGIS-hosted screenshots load from their named providers.
+The companion is plain HTML/CSS/JavaScript with no build dependencies. Run `python -m http.server 8000`, then open `http://localhost:8000/`. The [Pages workflow](.github/workflows/pages.yml) publishes the static site from `main`; this repository's **Settings → Pages → Source** is configured as **GitHub Actions**. The site stores no prompts, coordinates, or Ollama credentials. Outbound links and RustGIS-hosted screenshots load from their named providers.
 
 Independent educational project, not an official RustGIS, TerrIO, GeoAI, Ollama, or Global Nature Watch product. Original code and text are [MIT licensed](LICENSE); third-party material keeps its own terms.
