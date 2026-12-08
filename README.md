@@ -26,7 +26,7 @@ The companion does **not** send prompts to Ollama or inject layers into a separa
 
 ## Data and attribution
 
-No third-party geospatial dataset is bundled. The splash is original AI-generated conceptual artwork, **not** a satellite image or analysis result. Training embeds three screenshots from [RustGIS documentation](https://rustgis.app/) at their original host, with visible credit. Check each data item's specific metadata, license, acquisition date, resolution, and attribution before publishing a map.
+No third-party geospatial dataset is bundled. The splash is [original AI-generated conceptual artwork](assets/ARTWORK.md), **not** a satellite image or analysis result. Training embeds three screenshots from [RustGIS documentation](https://rustgis.app/) at their original host, with visible credit. Check each data item's specific metadata, license, acquisition date, resolution, and attribution before publishing a map.
 
 | Source | Example use and required credit |
 | --- | --- |
