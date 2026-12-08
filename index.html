@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A field guide for using local Ollama and RustGIS to discover geospatial data and make maps.">
+  <meta name="theme-color" content="#071c2d">
+  <title>RustGIS · Ollama · GeoAI Field Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">◎</span> RustGIS <span class="brand-separator">/</span> Ollama <span class="brand-separator">/</span> GeoAI</a>
+    <a class="top-link" href="https://web.rustgis.app/" target="_blank" rel="noopener noreferrer">Open RustGIS <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="assets/splash.jpg" alt="Conceptual globe with a study-area box, terrain contours, data layers, and a conversation icon">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source geospatial field guide</p>
+        <h1 id="hero-title">Ask a question.<br><em>Make a map.</em></h1>
+        <p>Use a local Ollama model with RustGIS to find public geospatial data, map a study area, and explore analysis tools.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://web.rustgis.app/" target="_blank" rel="noopener noreferrer">Launch the live RustGIS app ↗</a>
+          <a class="button ghost" href="#training">Start the training</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Field guide sections">
+      <a href="#home" data-tab="home">Overview</a>
+      <a href="#training" data-tab="training">Training</a>
+      <a href="#examples" data-tab="examples">Examples</a>
+      <a href="#sources" data-tab="sources">Sources &amp; citations</a>
+    </nav>
+
+    <div class="content-wrap">
+      <section id="home" class="panel" data-panel="home" aria-labelledby="home-title">
+        <div class="section-head"><p class="eyebrow">01 / Compose</p><h2 id="home-title">Frame a study area</h2><p>Enter a WGS 84 bounding box. The prompt names your area explicitly so RustGIS can search around it. Coordinates stay in this browser page.</p></div>
+        <div class="builder-grid">
+          <form id="bbox-form" class="card form-card">
+            <label for="preset">Study area preset</label>
+            <select id="preset"><option value="custom">Custom box</option><option value="bern">Bern, Switzerland</option><option value="nyc">New York City, USA</option><option value="amazon">Manaus, Brazil</option></select>
+            <div class="fields-four">
+              <div><label for="west">West longitude</label><input id="west" type="number" step="any" required value="7.40"></div>
+              <div><label for="south">South latitude</label><input id="south" type="number" step="any" required value="46.90"></div>
+              <div><label for="east">East longitude</label><input id="east" type="number" step="any" required value="7.50"></div>
+              <div><label for="north">North latitude</label><input id="north" type="number" step="any" required value="47.00"></div>
+            </div>
+            <div class="fields-two">
+              <div><label for="start">From</label><input id="start" type="date" value="2024-07-01"></div>
+              <div><label for="end">Through</label><input id="end" type="date" value="2024-07-31"></div>
+            </div>
+            <label for="question">Mapping goal</label>
+            <select id="question"><option value="vegetation">Sentinel-2 vegetation view</option><option value="imagery">Recent low-cloud imagery</option><option value="terrain">Elevation and slope</option></select>
+            <p class="form-note">Order: <strong>west, south, east, north</strong> (EPSG:4326). Use a small box for a first raster map.</p>
+          </form>
+          <div class="card prompt-card">
+            <div class="card-heading"><span class="pill">Prompt preview</span><span id="prompt-status" role="status" aria-live="polite"></span></div>
+            <p id="bbox-error" class="error" role="alert" hidden></p>
+            <pre id="generated-prompt" tabindex="0"></pre>
+            <div class="card-actions"><button id="copy-generated" class="button primary" type="button">Copy prompt</button><a class="button subtle" href="https://web.rustgis.app/" target="_blank" rel="noopener noreferrer">Open RustGIS ↗</a></div>
+            <p class="small">Paste into RustGIS's own AI Assistant. RustGIS will ask before network or tool actions. Check item metadata and results.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div><strong>Discover</strong><span>STAC and public web-data catalogs already supported by RustGIS.</span></div>
+          <div><strong>Map</strong><span>Add a selected asset and verify its footprint, date, resolution, and CRS.</span></div>
+          <div><strong>Analyze</strong><span>Use built-in geoprocessing or load the Whitebox/GeoLibre suite.</span></div>
+        </div>
+      </section>
+
+      <section id="training" class="panel" data-panel="training" aria-labelledby="training-title" hidden>
+        <div class="section-head"><p class="eyebrow">02 / Learn</p><h2 id="training-title">Your first AI-assisted map</h2><p>Follow these steps in the real RustGIS interface. The annotated screenshots are from the <a href="https://rustgis.app/" target="_blank" rel="noopener noreferrer">RustGIS documentation</a> and remain hosted by RustGIS.</p></div>
+        <ol class="steps">
+          <li class="step"><div class="step-copy"><span class="step-num">1</span><h3>Start local Ollama</h3><p>Install <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama</a>, pull a tool-capable model such as <code>qwen3</code>, and start the server. In the web app, Ollama must permit <code>https://web.rustgis.app</code> as an origin. On Windows PowerShell, set <code>$env:OLLAMA_ORIGINS='https://web.rustgis.app'</code> before <code>ollama serve</code>; close any existing Ollama server first. For desktop RustGIS, this browser-origin setting is generally unnecessary.</p><p class="step-tip">Verify the model appears in Ollama before continuing. See the <a href="https://rustgis.app/user-guide/assistant/#choosing-a-model">current provider guide</a>.</p></div></li>
+          <li class="step"><div class="step-copy"><span class="step-num">2</span><h3>Open RustGIS's Assistant</h3><p>Launch <a href="https://web.rustgis.app/">RustGIS Web</a> or the desktop app. Choose <strong>Analyze → AI Assistant</strong>, then select <strong>Ollama (local)</strong> and your model in Assistant settings. Ask a small map question first, such as “Switch to a dark basemap.”</p><p class="step-tip">The assistant's chat pane shows the commands it takes. Network and file actions require review.</p></div><figure class="screenshot"><div class="screen-frame"><img loading="lazy" src="https://assets.rustgis.app/images/assistant.webp" alt="RustGIS map with the AI Assistant conversation pane open"><span class="annotation a-top">A · Assistant pane</span><span class="annotation a-bottom">B · Map result</span></div><figcaption><strong>A–B.</strong> The Assistant conversation is next to the RustGIS map. Screenshot: © <a href="https://rustgis.app/user-guide/assistant/">RustGIS project</a>.</figcaption></figure></li>
+          <li class="step"><div class="step-copy"><span class="step-num">3</span><h3>Search a bounded catalog</h3><p>Use the <a href="#home">prompt builder</a> or paste: “Search Element 84 Earth Search for Sentinel-2 Level-2A imagery in bbox [7.40, 46.90, 7.50, 47.00] during July 2024, at most 20% cloud cover. List candidate dates, cloud cover, and available visual/red/NIR assets. Add one suitable visual asset and zoom to the study area.”</p><p class="step-tip">Approve the exact network action after reviewing its source. Prefer a small area and one scene first.</p></div><figure class="screenshot"><div class="screen-frame"><img loading="lazy" src="https://assets.rustgis.app/images/web-data.webp" alt="RustGIS Sentinel-2 Explorer showing scene cards and their map footprints"><span class="annotation a-top">C · Search results</span><span class="annotation a-bottom">D · Scene footprints</span></div><figcaption><strong>C–D.</strong> Inspect scene cards, dates and footprints before adding imagery. Screenshot: © <a href="https://rustgis.app/user-guide/web-data/#sentinel-2-explorer">RustGIS project</a>.</figcaption></figure></li>
+          <li class="step"><div class="step-copy"><span class="step-num">4</span><h3>Ask for a map operation</h3><p>After the layer appears, ask the Assistant to describe its source and zoom to it. For an analysis, ask for a named result and units: “Using the active vector layer, create a 500 m buffer, name it Study buffer, and style it with a transparent fill.” Use a vector layer for buffering; a Sentinel raster is not a vector input.</p><p class="step-tip">For slope or hydrology, load the optional <a href="https://rustgis.app/user-guide/analysis/#geolibre-tools">Whitebox and GeoLibre tools</a> in the Tools pane first. The browser loads a WebAssembly runner; desktop installs a local runner.</p></div><figure class="screenshot"><div class="screen-frame"><img loading="lazy" src="https://assets.rustgis.app/images/buffer-history.webp" alt="RustGIS Analyze tools and Buffer output shown on the map"><span class="annotation a-top">E · Tool controls</span><span class="annotation a-bottom">F · Output layer</span></div><figcaption><strong>E–F.</strong> The Tools pane and map show an analysis result. Screenshot: © <a href="https://rustgis.app/user-guide/analysis/#geoprocessing-tools">RustGIS project</a>.</figcaption></figure></li>
+          <li class="step"><div class="step-copy"><span class="step-num">5</span><h3>Check and save the result</h3><p>Review the Assistant's command details and the source item's metadata. Confirm the box, CRS, units, acquisition date, cloud cover, scale, and whether the output is a preview or an analysis-ready raster. Save the RustGIS project or export a map. Record the data citation from the specific item and the software versions/model used.</p><p class="step-tip">A plausible AI response does not establish that a layer was fetched or that an analysis succeeded. Check the map and tool output.</p></div></li>
+        </ol>
+        <aside class="next-card"><h3>Where to go next</h3><p>Try the <a href="#examples">Examples library</a>, compare catalog items in the <a href="https://jltobias.github.io/JupyterLite-STAC-Browser/explorer/">STAC Browser</a>, or explore <a href="https://terrio.opengeos.org/">TerrIO</a> and <a href="https://opengeoai.org/">GeoAI</a> as separate advanced tools.</p></aside>
+      </section>
+
+      <section id="examples" class="panel" data-panel="examples" aria-labelledby="examples-title" hidden>
+        <div class="section-head"><p class="eyebrow">03 / Practice</p><h2 id="examples-title">Example library</h2><p>Choose a question, inspect its source and availability, then copy the prompt into RustGIS. Replace the study box with your own coordinates where appropriate.</p></div>
+        <div class="filter-row" role="group" aria-label="Filter examples"><button type="button" class="filter active" data-filter="all">All</button><button type="button" class="filter" data-filter="rustgis">RustGIS now</button><button type="button" class="filter" data-filter="advanced">Advanced workflow</button></div>
+        <div id="example-list" class="example-grid"></div>
+      </section>
+
+      <section id="sources" class="panel" data-panel="sources" aria-labelledby="sources-title" hidden>
+        <div class="section-head"><p class="eyebrow">04 / Verify</p><h2 id="sources-title">Sources &amp; citations</h2><p>No geospatial data is packaged in this site. Every result should carry the exact source item, date, license, and method.</p></div>
+        <div class="source-grid">
+          <article class="card"><h3>Core software</h3><ul><li><a href="https://rustgis.app/citation/">RustGIS citation</a> · <a href="https://doi.org/10.5281/zenodo.23633281">DOI</a></li><li><a href="https://terrio.opengeos.org/citation/">TerrIO citation</a> · <a href="https://doi.org/10.5281/zenodo.23642204">DOI</a></li><li><a href="https://doi.org/10.21105/joss.09605">GeoAI publication</a></li><li><a href="https://www.whiteboxgeo.com/whitebox-geospatial-analysis-tools/">WhiteboxTools</a> · <a href="https://github.com/opengeos/GeoLibre">GeoLibre</a></li><li><a href="https://github.com/ollama/ollama">Ollama</a></li></ul></article>
+          <article class="card"><h3>Example data</h3><ul><li><a href="https://earth-search.aws.element84.com/v1">Element 84 Earth Search</a> · <a href="https://dataspace.copernicus.eu/terms-and-conditions">Copernicus Sentinel data</a></li><li><a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a></li><li><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></li><li><a href="https://www.worldpop.org/">WorldPop, University of Southampton</a></li><li><a href="https://docs.overturemaps.org/attribution/">Overture Maps attribution</a></li></ul></article>
+          <article class="card"><h3>About the visuals</h3><p>The banner is original AI-generated conceptual artwork. It is not a real satellite image. Three instructional screenshots load directly from RustGIS's asset host with attribution in each caption. Their content may change as RustGIS evolves.</p><a href="REFERENCES.md">Read full publication references →</a></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><p>Independent educational companion · <a href="README.md">README</a> · <a href="REFERENCES.md">References</a> · <a href="https://github.com/jltobias/RustGIS-Ollama-GeoAI">Source code</a></p><p>Maps and analyses happen in RustGIS. Review every data item and tool result.</p></footer>
+</body>
+</html>
