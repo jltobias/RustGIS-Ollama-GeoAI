@@ -36,13 +36,21 @@ No third-party geospatial dataset is bundled. The splash is [original AI-generat
 | [WorldPop](https://www.worldpop.org/) | Population. Credit **WorldPop, University of Southampton**, plus the exact product's citation and license. |
 | [Overture Maps Foundation](https://docs.overturemaps.org/attribution/) | Buildings. Follow the release's per-theme attribution and license. |
 
-### Cite RustGIS
+### Cite RustGIS, TerrIO, and GeoAI
 
 Following the [official RustGIS citation guide](https://rustgis.app/citation/):
 
 > Wu, Q., Rincón Albarracín, J. G., Filho, E., Hofbauer, D., Fitzgerald, M., & Strebel, D. (2026). *RustGIS: A fast, free and open-source GIS in pure Rust for mapping, analyzing and sharing geospatial data* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.23633281](https://doi.org/10.5281/zenodo.23633281).
 
-Also cite the particular version used and any relevant dependencies or data sources. Other software references, including [TerrIO](https://terrio.opengeos.org/citation/), [GeoAI](https://doi.org/10.21105/joss.09605), [WhiteboxTools](https://www.whiteboxgeo.com/whitebox-geospatial-analysis-tools/), and [Ollama](https://github.com/ollama/ollama), are in [REFERENCES.md](REFERENCES.md).
+Following the [official TerrIO citation guide](https://terrio.dev/citation/):
+
+> Wu, Q., & Fitzgerald, M. (2026). *terrio: Pure-Rust geospatial raster, vector and point cloud data I/O* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.23642204](https://doi.org/10.5281/zenodo.23642204).
+
+Following [GeoAI's preferred JOSS citation](https://github.com/opengeos/geoai/blob/main/CITATION.cff):
+
+> Wu, Q. (2026). GeoAI: A Python package for integrating artificial intelligence with geospatial data analysis and visualization. *Journal of Open Source Software, 11*(118), 9605. [https://doi.org/10.21105/joss.09605](https://doi.org/10.21105/joss.09605).
+
+Also cite the particular software versions and any relevant dependencies or data sources. Other references, including [WhiteboxTools](https://www.whiteboxgeo.com/whitebox-geospatial-analysis-tools/) and [Ollama](https://github.com/ollama/ollama), are in [REFERENCES.md](REFERENCES.md).
 
 ## Related work and roadmap
 
