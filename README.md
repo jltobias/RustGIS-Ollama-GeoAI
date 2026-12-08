@@ -36,7 +36,13 @@ No third-party geospatial dataset is bundled. The splash is [original AI-generat
 | [WorldPop](https://www.worldpop.org/) | Population. Credit **WorldPop, University of Southampton**, plus the exact product's citation and license. |
 | [Overture Maps Foundation](https://docs.overturemaps.org/attribution/) | Buildings. Follow the release's per-theme attribution and license. |
 
-Software citations: [RustGIS](https://doi.org/10.5281/zenodo.23633281), [TerrIO](https://doi.org/10.5281/zenodo.23642204), [GeoAI](https://doi.org/10.21105/joss.09605), [WhiteboxTools](https://www.whiteboxgeo.com/whitebox-geospatial-analysis-tools/), and [Ollama](https://github.com/ollama/ollama). Complete entries are in [REFERENCES.md](REFERENCES.md).
+### Cite RustGIS
+
+Following the [official RustGIS citation guide](https://rustgis.app/citation/):
+
+> Wu, Q., Rincón Albarracín, J. G., Filho, E., Hofbauer, D., Fitzgerald, M., & Strebel, D. (2026). *RustGIS: A fast, free and open-source GIS in pure Rust for mapping, analyzing and sharing geospatial data* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.23633281](https://doi.org/10.5281/zenodo.23633281).
+
+Also cite the particular version used and any relevant dependencies or data sources. Other software references, including [TerrIO](https://terrio.opengeos.org/citation/), [GeoAI](https://doi.org/10.21105/joss.09605), [WhiteboxTools](https://www.whiteboxgeo.com/whitebox-geospatial-analysis-tools/), and [Ollama](https://github.com/ollama/ollama), are in [REFERENCES.md](REFERENCES.md).
 
 ## Related work and roadmap
 
